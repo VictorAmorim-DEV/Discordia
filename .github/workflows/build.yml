@@ -1,0 +1,44 @@
+# Gera o instalador do Discórdia para Windows automaticamente, de graça, nos computadores do GitHub.
+# Como usar: aba "Actions" → "Gerar instalador" → "Run workflow".
+# No fim aparece uma página em "Releases" com o link de download para mandar aos amigos.
+name: Gerar instalador
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+      - run: npm install
+      - name: Compilar app e criar instalador
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Discórdia v__VERSION__"
+          releaseBody: "Baixe o arquivo que termina em **setup.exe**, abra e instale. Pronto."
+          releaseDraft: false
+          prerelease: false
+      - name: Servidor sem janela (opcional, para deixar ligado 24h)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cargo build -p discordia-server --release
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          gh release upload "v$VERSION" target/release/discordia-server.exe --clobber
