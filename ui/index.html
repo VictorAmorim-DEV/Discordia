@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discórdia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="rail" aria-label="Servidores">
+    <div id="servers"></div>
+    <button class="railbtn add" id="addServer" title="Adicionar um servidor" aria-label="Adicionar um servidor"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </nav>
+
+  <aside id="side">
+    <header id="srvHead" tabindex="0"><span id="srvName">Discórdia</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></header>
+    <div id="srvMenu" class="menu" hidden></div>
+    <div id="channels"></div>
+    <div id="voicePanel" hidden>
+      <div class="vp-top">
+        <div><b id="vpTitle">Voz conectada</b><small id="vpSub"></small></div>
+        <button class="ib red" id="vpLeave" title="Desconectar" aria-label="Desconectar"><svg viewBox="0 0 24 24"><path d="M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.4 12.8 12.8 0 0 0 2.8.7 2 2 0 0 1 1.7 2V20a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8 9.9M22 2 2 22"/></svg></button>
+      </div>
+      <div class="vp-btns">
+        <button class="pill" id="vpCam">Câmera</button>
+        <button class="pill" id="vpScr">Tela</button>
+      </div>
+    </div>
+    <div id="userPanel">
+      <div class="av sm" id="meAv"></div>
+      <div class="who"><b id="meName"></b><small id="meSub"></small></div>
+      <button class="ib" id="bMic" title="Microfone" aria-label="Microfone"></button>
+      <button class="ib" id="bDeaf" title="Ensurdecer" aria-label="Ensurdecer"></button>
+      <button class="ib" id="bSet" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="chHead"><span id="chIcon"></span><b id="chName"></b><span id="chStatus"></span></header>
+    <section id="homeView" class="view"></section>
+    <section id="textView" class="view" hidden>
+      <div id="msgs"></div>
+      <div id="typing"></div>
+      <div id="uploads"></div>
+      <form id="composer" autocomplete="off">
+        <button type="button" class="ib" id="bAttach" title="Enviar arquivo (qualquer tamanho)" aria-label="Enviar arquivo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg></button>
+        <input type="file" id="fileIn" multiple hidden>
+        <textarea id="txt" rows="1" maxlength="4000" placeholder="Conversar"></textarea>
+      </form>
+      <div id="dropZone" hidden><div>Solte para enviar</div></div>
+    </section>
+    <section id="voiceView" class="view" hidden>
+      <div id="grid"></div>
+      <button id="audioHint" hidden>O sistema bloqueou o som. Clique aqui para ouvir o pessoal.</button>
+      <div class="vbar">
+        <button class="cb" id="cMic" title="Microfone" aria-label="Microfone"></button>
+        <button class="cb" id="cDeaf" title="Ensurdecer" aria-label="Ensurdecer"></button>
+        <button class="cb" id="cCam" title="Câmera" aria-label="Câmera"></button>
+        <button class="cb" id="cScr" title="Transmitir tela" aria-label="Transmitir tela"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <select id="qual" title="Qualidade da transmissão" aria-label="Qualidade da transmissão">
+          <option value="720">720p 30fps</option>
+          <option value="1080">1080p 30fps</option>
+          <option value="1080-60">1080p 60fps (jogos)</option>
+        </select>
+        <button class="cb red" id="cLeave" title="Sair da chamada" aria-label="Sair da chamada"><svg viewBox="0 0 24 24"><path d="M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.4 12.8 12.8 0 0 0 2.8.7 2 2 0 0 1 1.7 2V20a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8 9.9M22 2 2 22"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <aside id="membersCol"></aside>
+</div>
+
+<div id="modal" hidden><div id="mcard" role="dialog" aria-modal="true"></div></div>
+<div id="pop" hidden></div>
+<div id="toasts"></div>
+<div id="lightbox" hidden><img alt=""></div>
+
+<script src="app.js"></script>
+</body>
+</html>
